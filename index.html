@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="An offline field grid for tabletop word games.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>Field Agent</title>
+</head>
+<body>
+  <div class="terminal">
+    <header class="masthead">
+      <div class="brand"><img src="./icons/icon-192.png" alt="" width="34" height="34">Field Agent</div>
+      <p class="offline" id="offline" role="status">Preparing offline access</p>
+    </header>
+
+    <main>
+      <section id="home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="instrument" aria-hidden="true"><i></i><b></b><span></span></div>
+          <div class="hero-text">
+            <h1 id="home-title" tabindex="-1">Field<br><em>Agent</em></h1>
+            <p>A shared grid for your tabletop word game.</p>
+          </div>
+        </div>
+        <div class="actions" id="home-actions">
+          <button type="button" class="action primary" id="new-session"><span>New session</span><span aria-hidden="true">＋</span></button>
+          <button type="button" class="action" id="enter-code"><span>Enter code</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="action resume" id="resume-session" hidden><span>Resume session</span><code id="resume-code"></code></button>
+        </div>
+        <div class="panel local-help" id="local-help" hidden>
+          <p>Start Field Agent’s local server from the project directory, then open <a href="http://localhost:8000/">localhost:8000</a>.</p>
+          <code>python -m http.server 8000 --bind 127.0.0.1</code>
+        </div>
+      </section>
+
+      <section id="join" aria-labelledby="join-title" hidden>
+        <button type="button" class="back" data-home><span aria-hidden="true">←</span> <span>Back</span></button>
+        <div class="panel join-panel">
+          <h1 id="join-title" tabindex="-1">Enter code</h1>
+          <p>Use the session code from the other player to open the same grid.</p>
+          <form id="join-form" novalidate>
+            <label for="session-input">Session code</label>
+            <input id="session-input" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="32" placeholder="1-K7M4PX" aria-describedby="code-error">
+            <p class="error" id="code-error" role="alert"></p>
+            <button type="submit" class="action primary"><span>Join session</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section id="active" aria-labelledby="active-title" hidden>
+        <button type="button" class="back" data-home><span aria-hidden="true">←</span> <span>Home</span></button>
+        <div class="panel board-panel">
+          <header class="board-heading">
+            <h1 id="active-title" tabindex="-1">Field grid</h1>
+            <p class="starting"><span class="swatch" id="starting-swatch"></span><span id="starting-side"></span></p>
+          </header>
+          <div id="grid" role="table" aria-label="Field grid, rows from top to bottom"></div>
+          <ul class="legend" aria-label="Grid legend">
+            <li><span class="swatch red"></span>Red</li>
+            <li><span class="swatch blue"></span>Blue</li>
+            <li><span class="swatch neutral"></span>Neutral</li>
+            <li><span class="swatch danger"></span>Danger</li>
+          </ul>
+        </div>
+        <div class="code-slip">
+          <div><p>Session code</p><code id="active-code"></code></div>
+          <button type="button" id="copy-code">Copy code</button>
+        </div>
+        <p id="session-status" role="status"></p>
+      </section>
+      <p class="error" id="app-error" role="alert"></p>
+    </main>
+
+    <footer>
+      <details id="install">
+        <summary>Install Field Agent</summary>
+        <div class="install-copy">
+          <p><strong>iPhone</strong> · In Safari, tap Share, then Add to Home Screen. Enable Open as Web App if shown.</p>
+          <p><strong>Android</strong> · In Chrome, open the menu, then choose Add to Home screen or Install app.</p>
+        </div>
+      </details>
+      <span class="version">v0.1.0</span>
+    </footer>
+  </div>
+
+  <dialog id="replace-dialog" aria-labelledby="replace-title" aria-describedby="replace-description">
+    <form method="dialog">
+      <h2 id="replace-title">Replace saved session?</h2>
+      <p id="replace-description">This will remove <code id="replace-code"></code> from this device’s resume option.</p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="replace" class="primary">Replace session</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module">
+    if (location.protocol === 'file:') {
+      document.getElementById('home-actions').hidden = true;
+      document.getElementById('offline').hidden = true;
+      document.getElementById('install').hidden = true;
+      document.getElementById('local-help').hidden = false;
+    } else {
+      import('./js/app.js');
+    }
+  </script>
+</body>
+</html>
